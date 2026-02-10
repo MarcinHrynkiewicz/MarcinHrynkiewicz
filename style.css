@@ -17,9 +17,9 @@ body {
 }
 
 .sidebar {
-    width: 350px;
+    width: 380px;
     background-color: #ffffff;
-    padding: 20px;
+    padding: 24px;
     overflow-y: auto;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     z-index: 1000;
@@ -27,10 +27,69 @@ body {
 
 .sidebar h1 {
     color: #333;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
     font-size: 24px;
 }
 
+/* Geolocation button */
+.btn-geolocate {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-geolocate:hover {
+    background-color: #1565c0;
+}
+
+.btn-geolocate:active {
+    background-color: #0d47a1;
+    transform: scale(0.98);
+}
+
+.btn-geolocate:disabled {
+    background-color: #90caf9;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.geo-icon {
+    flex-shrink: 0;
+}
+
+/* Separator */
+.separator {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    color: #999;
+    font-size: 13px;
+}
+
+.separator::before,
+.separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: #e0e0e0;
+}
+
+.separator span {
+    padding: 0 12px;
+}
+
+/* Form */
 .form-group {
     margin-bottom: 15px;
 }
@@ -77,14 +136,16 @@ body {
     background-color: #3d8b40;
 }
 
+/* Map */
 .map {
     flex: 1;
     background-color: #e8e8e8;
 }
 
+/* Address details */
 .address-details {
-    margin-top: 25px;
-    padding-top: 25px;
+    margin-top: 24px;
+    padding-top: 24px;
     border-top: 2px solid #e0e0e0;
 }
 
@@ -100,8 +161,8 @@ body {
 }
 
 .detail-row {
-    margin-bottom: 12px;
-    padding-bottom: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
     border-bottom: 1px solid #f0f0f0;
 }
 
@@ -115,7 +176,7 @@ body {
     font-weight: 600;
     color: #333;
     display: inline-block;
-    min-width: 80px;
+    min-width: 120px;
 }
 
 .detail-value {
@@ -123,6 +184,7 @@ body {
     word-break: break-word;
 }
 
+/* Messages */
 .loading-message {
     margin-top: 20px;
     padding: 15px;
@@ -142,6 +204,7 @@ body {
     font-weight: 500;
 }
 
+/* Responsive */
 @media (max-width: 768px) {
     .container {
         flex-direction: column;
@@ -150,12 +213,12 @@ body {
     .sidebar {
         width: 100%;
         height: auto;
-        max-height: 40vh;
+        max-height: 45vh;
         border-bottom: 2px solid #e0e0e0;
     }
 
     .map {
-        height: 60vh;
+        height: 55vh;
     }
 }
 
@@ -170,8 +233,13 @@ body {
     }
 
     .form-group input,
-    .btn-search {
-        font-size: 16px;
+    .btn-search,
+    .btn-geolocate {
+        font-size: 15px;
         padding: 10px;
+    }
+
+    .detail-label {
+        min-width: 100px;
     }
 }
