@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Address Map Display</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h1>Address Map Display</h1>
+            <form id="addressForm">
+                <div class="form-group">
+                    <label for="addressInput">Enter Address:</label>
+                    <input
+                        type="text"
+                        id="addressInput"
+                        placeholder="e.g., 123 Main St, New York, NY"
+                        required
+                    >
+                </div>
+                <button type="submit" class="btn-search">Search</button>
+            </form>
+
+            <div id="addressDetails" class="address-details" style="display: none;">
+                <h2>Address Details</h2>
+                <div id="detailsContent"></div>
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+            <div id="loadingMessage" class="loading-message" style="display: none;">
+                Searching for address...
+            </div>
+        </div>
+
+        <div id="map" class="map"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
